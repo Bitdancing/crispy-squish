@@ -72,16 +72,11 @@ main{background:#e0eee9;color:#234e45}
 #home-title:before,#home-title:after{content:'';display:inline-block;width:26px;height:34px;vertical-align:top;background:#eb823a;clip-path:polygon(0 9%,20% 0,100% 53%,84% 62%,0 9%,0 73%,67% 81%,69% 97%,0 100%);margin:0 14px}
 #home-title:after{transform:scaleX(-1)}
 #picker-title{font-size:38px}
-#hero,#pick-image{position:absolute;top:51%;left:50%;transform:translate(-50%,-50%);width:min(100vw,83dvh,820px);aspect-ratio:900/652;pointer-events:none}
 #hero{transform:translate(-50%,-50%) rotate(-7deg)}
 .action{display:flex;width:fit-content;height:56px;padding:0 31px;gap:23px;margin:auto;position:absolute;inset:auto 0 12%;background:#205647;color:white;box-shadow:0 5px 0 #103d32,0 11px 19px #26614f25;border:0;border-radius:36px;font-size:18px;font-weight:600;align-items:center;justify-content:center}
 .action:hover{background:#296956}
 .action:active{box-shadow:0 2px 0 #103d32;transform:translateY(3px)}
-#pick-salted{width:100%;height:100%;position:absolute;inset:0;background:none;border:0;border-radius:0;padding:0;display:block;color:#205647}
-#pick-salted:hover .action{background:#296956}
-#pick-salted:hover #pick-image{transform:translate(-50%,-51%)}
-#pick-salted:focus-visible{outline:0}
-#pick-salted:focus-visible .action{outline:3px solid #db752b;outline-offset:7px}
+#pick-salted:focus-visible{outline:3px solid #db752b;outline-offset:5px}
 #back{position:absolute;left:max(4%,20px);top:max(30px,env(safe-area-inset-top));z-index:3}
 button{color:#205647}
 #game h1{color:#214c42;font:700 32px "Microsoft YaHei","PingFang SC",sans-serif}
@@ -101,7 +96,6 @@ button{color:#205647}
  #game h1{font-size:25px}
  #back{top:max(19px,env(safe-area-inset-top))}
  .action{bottom:16%;font-size:17px;height:52px}
- #hero,#pick-image{width:min(105vw,78dvh)}
 }
 @media(max-height:740px){
  #gesture{margin-bottom:6px}
@@ -116,7 +110,6 @@ button{color:#205647}
  #toy{width:min(100vw,56dvh);top:41%}
  #game h1{top:4%;font-size:19px}
  #game small{display:none}
- #hero,#pick-image{width:72dvh;top:49%}
  #home-title,#picker-title{top:7%;font-size:29px}
  .action{height:39px;bottom:8%;font-size:15px}
 }
@@ -157,9 +150,10 @@ main{background:linear-gradient(140deg,#f8f2e9,#efe1cf 58%,#ead6bd);color:#503b2
 #home:before{width:58px;height:58px;top:47%;left:calc(50% - 78px);background:#df7c91;box-shadow:128px 0 #8aa7d1,64px 86px #f1d06d;animation:soft-bounce 3.2s ease-in-out infinite reverse}
 #picker{padding-top:9vh}
 #picker-title{top:10%;color:#533a2c}
-#pick-salted{inset:auto;top:27%;left:50%;transform:translateX(-50%);width:min(62vw,280px);height:220px;padding:12px;border:1px solid #e1c6a8;border-radius:24px;background:#fffaf1;box-shadow:0 16px 35px #8b5c3518;color:#533a2c}
-#pick-salted:hover{background:#fffdf8;box-shadow:0 20px 45px #8b5c3528;transform:translateX(-50%) translateY(-3px)}
-#pick-salted #pick-image{position:relative;inset:auto;display:block;margin:0 auto;width:145px;height:105px;transform:none}
+#pick-salted{position:absolute;top:27%;inset-inline:0;margin-inline:auto;display:block;transform:none;width:min(62vw,280px);height:220px;padding:12px;border:1px solid #e1c6a8;border-radius:24px;background:#fffaf1;box-shadow:0 16px 35px #8b5c3518;color:#533a2c;transition:background .15s,box-shadow .15s}
+@media(hover:hover){#pick-salted:hover{background:#fffdf8;box-shadow:0 20px 45px #8b5c3528}}
+#pick-image{display:block;margin:0 auto;width:145px;height:105px;pointer-events:none}
+#pick-salted:active{background:#fff2dc;box-shadow:0 5px 12px #8b5c3518,inset 0 2px 4px #8b5c3514}
 #pick-salted .option-label{display:block;margin-top:8px;font-size:20px;font-weight:600}
 #pick-salted .option-sub{display:block;margin-top:6px;color:#977657;font-size:13px}
 #pick-salted .option-arrow{display:inline-flex;align-items:center;gap:6px;margin-top:14px;color:#b85d30;font-size:13px}
@@ -322,11 +316,13 @@ function unlock(){
  if(!enabled)return
  try{
   if(!audio){
-   audio=new (window.AudioContext||window.webkitAudioContext)()
+   audio=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'})
    const limiter=audio.createDynamicsCompressor()
    limiter.threshold.value=-7;limiter.knee.value=5;limiter.ratio.value=12
    limiter.attack.value=.001;limiter.release.value=.07
-   output=audio.createGain();output.connect(limiter);limiter.connect(audio.destination)
+   const ceiling=audio.createWaveShaper()
+   ceiling.curve=Float32Array.from({length:2049},(_,i)=>.94*Math.tanh((i/1024-1)*1.35))
+   output=audio.createGain();output.connect(limiter);limiter.connect(ceiling);ceiling.connect(audio.destination)
   }
   if(audio.state==='suspended')audio.resume().catch(()=>{})
  }catch{}
@@ -354,29 +350,71 @@ function snap(hard=.5,strength=1){
  lastCrack=clock
  if(!enabled||!output)return
  const h=clamp(hard),rate=audio.sampleRate
- const buf=audio.createBuffer(1,Math.ceil(rate*.22),rate)
+ const buf=audio.createBuffer(1,Math.ceil(rate*.31),rate)
  const samples=buf.getChannelData(0),rand=Math.random
  // Two close fractures, followed by smaller and less regular splinters.
  const pitch=(.84+.27*rand())*(.8+.39*h)
- const count=3+Math.round(strength*(6+5*h))
+ const count=4+Math.round(strength*(8+6*h))
  let delay=0
  for(let j=0;j<count;j++){
-  if(j)delay+=j===1?.014+.01*rand():.003+.012*rand()
+  if(j)delay+=j===1?.023+.012*rand():.004+.013*rand()
   const start=Math.floor(rate*delay)
-  const level=j===0?1:j===1?.77:(.36+.43*rand())/(1+.18*j)
-  const decay=j<2?.009-.002*h:.002+.003*rand()
+  const level=j===0?1:j===1?.91:(.39+.45*rand())/(1+.12*j)
+  const decay=j<2?.013-.003*h:.003+.004*rand()
   const f=(j===0?625:j===1?1140:1400+1900*rand())*pitch
-  let prev=0
+  let prev=0,filtered=0
   for(let k=0;k<rate*decay*6&&start+k<samples.length;k++){
    const t=k/rate,phase=6.283*f*t,noise=rand()*2-1
    const body=.44*Math.sin(phase)+.23*Math.sin(phase*2.34)+.14*Math.sin(phase*4.11)
-   const tick=(noise-prev*.51)*(.63+.26*h)
-   samples[start+k]+=level*Math.min(1,t*4400)*Math.exp(-t/decay)*(body+tick)
-   prev=noise
+   filtered+=(noise-filtered)*Math.min(1,35000/rate)
+   const tick=(filtered-prev*.32)*(.66+.39*h)
+   const edge=.43*Math.sin(phase*3.28)*Math.exp(-t*430)
+   const thud=j===0?.4*Math.sin(phase*.46)*Math.exp(-t*72):0
+   samples[start+k]+=level*Math.min(1,t*4800)*Math.exp(-t/decay)*(body+tick+edge+thud)
+   prev=filtered
   }
  }
- const gain=.72*strength
+ const gain=.89*Math.sqrt(strength)
  for(let i=0;i<samples.length;i++)samples[i]=gain*Math.tanh(samples[i]*1.55)
+ const src=audio.createBufferSource()
+ src.buffer=buf;src.connect(output);src.start()
+}
+// Overlapping short grains follow finger travel. A slower low band gives
+// the putty weight; independent tiny rising pulses mimic trapped air.
+function putty(mode,level){
+ if(!enabled||!output)return
+ const lift=mode==='lift',rub=mode==='rub',burst=mode==='burst'
+ const firm=creamFirmness,visc=sauceViscosity
+ const rate=audio.sampleRate,rand=Math.random
+ const len=(rub?.144:lift?.12+.12*visc:burst?.37:.24+.07*firm)*(.93+.14*rand())
+ const buf=audio.createBuffer(1,Math.ceil(rate*len),rate),a=buf.getChannelData(0)
+ const base=(lift?430:rub?325:255)*(1.12-.41*firm)*(.85+.28*rand())
+ let body=0,mud=0,fine=0,phase=0,pressure=0,target=0
+ const interval=Math.ceil(rate*.009)
+ for(let i=0;i<a.length;i++){
+  const t=i/rate,u=i/a.length,n=rand()*2-1
+  if(i%interval===0)target=.35+.85*rand()
+  pressure+=(target-pressure)*850/rate
+  body+=(n-body)*Math.min(.95,6.28*base*(lift?1+2*u:2.5-1.7*u)/rate)
+  mud+=(body-mud)*520/rate
+  fine+=(n-fine)*Math.min(.94,11500/rate)
+  phase+=6.283*base*(lift?.42+.81*u:.36+.73*Math.exp(-17*u))/rate
+  const push=(rub?.035:.26)*Math.sin(phase)*Math.exp(-u*10)
+  const grain=(body-mud)*(1.45+.45*firm)+(fine-body)*(lift?.39:.13+.12*(1-visc))
+  a[i]=(grain*pressure+push)*Math.min(1,t*230)*Math.pow(1-u,1.36)
+ }
+ const bubbles=burst?15:rub?3:lift?4:7
+ for(let j=0;j<bubbles;j++){
+  const k=Math.floor((.03+.72*(j+rand())/bubbles)*a.length)
+  const f=(lift?400:190)*(1+rand()*2.4)*(1.1-.38*visc)
+  const life=(.004+.008*rand())*(1+.45*visc)
+  const amplitude=(.14+.22*rand())*(1-k/a.length)
+  for(let i=0;i<rate*life*5&&i+k<a.length;i++){
+   const t=i/rate,v=t/life
+   a[k+i]+=amplitude*Math.min(1,t*2400)*Math.exp(-v)*Math.sin(6.283*f*t*(.72+.32*v))
+  }
+ }
+ for(let i=0;i<a.length;i++)a[i]=.8*level*Math.tanh(a[i]*2.35)*Math.min(1,(a.length-i)/90)
  const src=audio.createBufferSource()
  src.buffer=buf;src.connect(output);src.start()
 }
@@ -658,6 +696,7 @@ function targetCup(p){
  return null
 }
 function crush(c,p){
+ if(c.grinding){grind(c,p);return}
  if(c.loss>=1)return
  const q=cupPoint(c,p)
  if(!c.origin)c.origin={x:q.x,y:clamp(q.y,125,408)}
@@ -667,16 +706,64 @@ function crush(c,p){
  if(goal<1)squeeze(.09,true)
  c.dirty=true
  c.next=performance.now()+mix(165,315,hardness)
- const n=c.loss===1?14:was?8:4
+ // Transfer the missing band of shell to the table. The last two rims
+ // fall as larger curved plates, even when the finger is over the gap.
+ const final=c.loss===1,n=final?6:2
  for(let i=0;i<n;i++){
-  const size=(was&&i<3?14:3)+random()*(was?11:6)
-  const x=clamp(p.x+random()*38-19,55,845)
-  const y=clamp(p.y+(random()-.5)*(40+was*205),115,534)
-  const ground=540+random()*46
-  const vx=clamp((random()-.5)*370,(38-x)*1.05,(862-x)*1.05)
-  bits.push({x,y,vx,vy:-45-130*random(),ground,angle:random()*6.28,size,age:0,flake:true})
+  const x=final?c.pose.x+c.side*(20+random()*76):p.x
+  const y=final?c.pose.y+(i%2?54:-54):p.y
+  const dest=450+c.side*(128+((i+random())/n)*257)
+  const size=final?28+random()*15:(15+random()*11)*Math.sqrt((c.loss-was)*6)
+  toss(x,y,size,dest,510+random()*83)
  }
+ for(let i=0;i<4;i++)toss(p.x,p.y,4+random()*6,p.x+random()*205-102,531+random()*70)
  snap(hardness,c.loss===1?1:was?.78:.56)
+}
+
+function toss(x,y,size,tx,ground,local=false){
+ const edge=size*1.22+6
+ x=clamp(x,edge,W-edge);y=clamp(y,edge,H-edge)
+ ground=clamp(ground,edge,H-edge)
+ const duration=local?.12+random()*.09:.38+random()*.21
+ const vx=(clamp(tx,edge,W-edge)-x)/duration
+ const vy=(ground-y)/duration-620*duration
+ const shape=new Path2D(),n=4+Math.floor(random()*3)
+ for(let i=0;i<n;i++){
+  const a=(i+random()*.38)*Math.PI*2/n,r=size*(.83+random()*.26)
+  shape.lineTo(r*Math.cos(a),r*Math.sin(a)*(.65+.25*random()))
+ }
+ shape.closePath()
+ bits.push({x,y,vx,vy,ground,shape,size,angle:random()*6.28,spin:(random()-.5)*11,
+            concave:random()<.42,remaining:duration,rest:false})
+}
+function chipsNear(p){
+ const pad=clamp(15*W/canvas.clientWidth,18,40)
+ return bits.filter(b=>b.rest&&Math.hypot(b.x-p.x,b.y-p.y)<b.size+pad)
+   .sort((a,b)=>Number(a.size<=8)-Number(b.size<=8)||
+    Math.hypot(a.x-p.x,a.y-p.y)-a.size-Math.hypot(b.x-p.x,b.y-p.y)+b.size)
+}
+function grind(c,p){
+ const near=chipsNear(p)
+ c.next=performance.now()+mix(145,245,hardness)
+ if(!near.length)return
+ let largest=0
+ for(const b of near.slice(0,5)){
+  largest=Math.max(largest,b.size)
+  if(b.size<=8){
+   b.angle+=random()-.5
+   b.x=clamp(b.x+(random()-.5)*9,14,W-14)
+   b.y=clamp(b.y+(random()-.5)*6,484,618)
+   continue
+  }
+  bits.splice(bits.indexOf(b),1)
+  // Preserve projected shell area at every subdivision.
+  const fraction=.4+.2*random()
+  for(const sign of [-1,1]){
+   const r=b.size*Math.sqrt(sign<0?fraction:1-fraction)
+   toss(b.x,b.y,r,b.x+sign*r*(.65+random()),clamp(b.y+(random()-.5)*r*2,487,606),true)
+  }
+ }
+ snap(hardness,.18+.65*clamp(largest/36))
 }
 function updateCracks(c){
  // Reapply fractures to both surfaces when the 3D shell rotates or settles.
@@ -786,7 +873,6 @@ function startGrip(p){grip={...p};finger={...p};grabbing=true;tether=pull=0}
 function endGrip(){
  grabbing=false
  tether=caught.length&&pull>.03?1:0
- if(tether)note(145,360,0,.13+sauceViscosity*.15,.055)
 }
 let caught=[]
 function catchFilling(p){
@@ -799,7 +885,7 @@ function catchFilling(p){
 }
 function addLiquid(){
  if(!opened&&damage>=.279){
-  opened=true;burstAt=clock;plop(hardness)
+  opened=true;burstAt=clock;putty('burst',1)
   note(215+hardness*170,65,0,.21,.13)
  }
  const count=Math.round(141*smooth((damage-.11)/.89))
@@ -1064,29 +1150,41 @@ function attachedChips(){
 }
 function crumbs(){
  for(let j=0;j<4+9*hardness;j++){
-  const a=random()*6.283,v=50+random()*mix(140,380,hardness)
-  bits.push({x:source.x,y:source.y,vx:v*Math.sin(a),vy:v*Math.cos(a)-95,
-    ground:510+random()*61,angle:a,size:2+random()*10,age:0})
+  const dx=(random()-.5)*mix(330,670,hardness)
+  toss(source.x,source.y,4+random()*10,source.x+dx,523+random()*72)
  }
 }
 function fragments(dt){
- for(let i=bits.length-1;i>=0;i--){
-  const b=bits[i];b.age+=dt
-  if(b.x<20||b.x>880){bits.splice(i,1);continue}
-  if(b.y<b.ground){
-   b.x+=b.vx*dt;b.vy+=940*dt;b.y=Math.min(b.ground,b.y+b.vy*dt);b.angle+=dt*b.vx*.033
+ for(const b of bits){
+  if(!b.rest){
+   const t=Math.min(dt,b.remaining)
+   b.remaining-=t;b.angle+=t*b.spin
+   b.x+=b.vx*t;b.y+=b.vy*t+620*t*t;b.vy+=1240*t
+   if(!b.remaining){
+    b.y=b.ground
+    if(b.vy>115){
+     b.vy*=-.14;b.remaining=-b.vy/620;b.vx=0;b.spin*=.23
+    }else b.rest=true
+   }
   }
-  ctx.save();ctx.translate(b.x,b.y);ctx.rotate(b.angle);ctx.scale(b.size,b.size)
-  ctx.shadowColor='#532d1d72';ctx.shadowBlur=2;ctx.shadowOffsetY=2
-  ctx.fillStyle='#997c62'
-  const chip=new Path2D('M-1 -.5L.7 -.74 1 .36 .1 .8Z')
-  ctx.fill(chip);ctx.translate(-.13,-.21)
-  if(b.flake){
-   const g=ctx.createLinearGradient(-.7,-.6,.5,.8)
-   g.addColorStop(0,'#fff9eb');g.addColorStop(.52,'#e7d7c6');g.addColorStop(1,'#b7a092')
+  const r=b.size
+  if(r>8)cast(b.x+3,b.ground+4,r*1.45,r*.64,b.rest?.46:.16)
+  ctx.save();ctx.translate(b.x,b.y)
+  if(b.rest)ctx.scale(1,.78)
+  const depth=Math.min(5,r*.23)
+  ctx.translate(1,depth);ctx.rotate(b.angle)
+  ctx.fillStyle='#977967';ctx.fill(b.shape)
+  ctx.rotate(-b.angle);ctx.translate(-1,-depth)
+  if(r>8){
+   const g=ctx.createRadialGradient(-.46*r,-.58*r,0,0,0,r*1.12)
+   g.addColorStop(0,b.concave?'#b69d88':'#fffcf5')
+   g.addColorStop(.58,b.concave?'#e4ccae':'#f1e4d8')
+   g.addColorStop(1,b.concave?'#fff6df':'#bca59a')
    ctx.fillStyle=g
-  }else ctx.fillStyle='#f9e8c7'
-  ctx.fill(chip);ctx.restore()
+  }else ctx.fillStyle=b.concave?'#e5ccb6':'#fff5e2'
+  ctx.rotate(b.angle);ctx.fill(b.shape)
+  if(r>8){ctx.lineWidth=1.6;ctx.strokeStyle='#fff8ea';ctx.stroke(b.shape)}
+  ctx.restore()
  }
 }
 
@@ -1226,7 +1324,8 @@ window.addEventListener('keydown',e=>{
 
 ;
 let owner=null,damage=0,goal=0,press=0,offset=0,collapse=0,count=0,clock=0,start=0,dist=0,wet=false,hardness=.75
-let finger={x:450,y:316},source={...finger},drag={x:0,y:0},last=0,rafId=0,until=0,lastPop=0
+let finger={x:450,y:316},source={...finger},drag={x:0,y:0},last=0,rafId=0,until=0
+let rubDistance=0,nextRub=0
 let fatigue=0,pressedCup=null,lastCrack=-1
 function squeeze(amount,fromCup=false){
  const before=fatigue
@@ -1238,6 +1337,7 @@ function squeeze(amount,fromCup=false){
   if(before<.3&&fatigue>=.3){fracture(source.x,source.y);crumbs();snap(hardness,.83)}
   if(before<.5&&fatigue>=.5){crumbs();snap(hardness)}
   if(before<.63&&fatigue>=.63)snap(hardness,.9)
+  if(before<.8&&fatigue>=.8)snap(hardness,.65)
  }
 }
 function wake(seconds=3.5){
@@ -1249,16 +1349,30 @@ function frame(time){
  last=time;clock+=dt
  const held=owner!==null&&!pressedCup
  if(pressedCup&&time>=pressedCup.next&&
-    (Math.hypot(finger.x-grip.x,finger.y-grip.y)<38||targetCup(finger)===pressedCup))crush(pressedCup,finger)
+    (pressedCup.grinding||Math.hypot(finger.x-grip.x,finger.y-grip.y)<38||targetCup(finger)===pressedCup))crush(pressedCup,finger)
  if(held){
   if(time-start>mix(240,900,hardness)&&!wet){
    squeeze(mix(.11,.045,hardness));wet=true
-   if(opened)plop(sauceViscosity)
+   if(damage>.09)putty('press',.68)
   }
   if(time-start>mix(420,810,hardness))squeeze(mix(.29,.118,hardness)*dt)
+  if(damage>.09&&time>=nextRub&&rubDistance>2){
+   const speed=clamp(rubDistance/80)
+   putty('rub',.48+.46*speed)
+   nextRub=time+mix(109,62,speed)
+   rubDistance=0
+  }
  }
+ const oldDamage=damage
  damage=mix(damage,goal,1-Math.exp(-12*dt))
  if(goal-damage<.001)damage=goal
+ if(oldDamage<=.09&&damage>.09)putty('press',.7)
+ if(oldDamage<.67&&damage>=.67){
+  for(let i=0;i<8;i++){
+   const s=i%2?1:-1
+   toss(450+s*random()*120,340+random()*90,19+random()*15,450+s*(74+i*37),515+random()*76)
+  }
+ }
  if(held&&opened&&time-start>320)knead(dt*.095)
  blend=mix(blend,smooth(kneading),1-Math.exp(-9*dt))
  if(kneading===1&&blend>.998)blend=1
@@ -1284,15 +1398,15 @@ function frame(time){
 }
 function point(e){
  const r=canvas.getBoundingClientRect()
- return {x:clamp((e.clientX-r.left)*W/r.width,50,850),y:clamp((e.clientY-r.top)*H/r.height,45,584)}
+ return {x:clamp((e.clientX-r.left)*W/r.width,0,W-1),y:clamp((e.clientY-r.top)*H/r.height,0,H-1)}
 }
 function begin(id,p){
  if(owner!==null)return
  unlock();owner=id;finger=p;startGrip(p)
- pressedCup=targetCup(p)
+ pressedCup=p.y>427&&chipsNear(p).length?{grinding:true}:targetCup(p)
  if(opened&&!pressedCup)catchFilling(p);else caught=[]
  if(opened&&!pressedCup){stir=clamp(stir+.065);knead(.055)}
- start=performance.now();wet=false;dist=0
+ start=performance.now();wet=false;dist=rubDistance=0;nextRub=start+58
  $('count').textContent=++count
  if(fatigue<.25&&!pressedCup)source={x:clamp(p.x,165,735),y:clamp(p.y,146,474)}
  if(pressedCup){
@@ -1300,19 +1414,20 @@ function begin(id,p){
   crush(pressedCup,p)
  }else if(fatigue<.3){
   note(mix(340,720,hardness),100,0,.064,.065)
- }else if(opened)plop(sauceViscosity)
+ }else if(damage>.09)putty('press',opened?1:.8)
  else note(mix(290,640,hardness),mix(105,195,hardness),0,.105,.09)
  if(!pressedCup){
   const before=fatigue
   squeeze(1/(8+16*hardness))
-  if(fatigue<.5&&![.14,.3].some(n=>before<n&&fatigue>=n))snap(hardness,.25+fatigue*.72)
+  if(fatigue<.5&&![.14,.3].some(n=>before<n&&fatigue>=n))snap(hardness,.42+fatigue*.65)
  }
- press=Math.max(press,.55)
+ if(!pressedCup)press=Math.max(press,.55)
  wake()
 }
 function release(){
  clearOrbit()
  if(owner===null)return
+ if(!pressedCup&&damage>.09&&performance.now()-start>82)putty('lift',.45+.35*pull)
  endGrip();owner=null;pressedCup=null;wake()
 }
 canvas.onpointerdown=e=>{
@@ -1321,7 +1436,7 @@ canvas.onpointerdown=e=>{
  if(goal<.034){
   if(dirty)projectShell()
   if(!photo.data[(Math.floor(p.x*.8)+720*Math.floor(p.y*.8))*4+3])return
- }else if(relief(p.x,p.y)<-.12 && !(damage>.28&&p.y>185))return
+ }else if(relief(p.x,p.y)<-.12 && !(damage>.28&&p.y>185)&&!chipsNear(p).length)return
  e.preventDefault();canvas.setPointerCapture(e.pointerId)
  if(goal<.034)orbitStart(e,p)
  else begin(e.pointerId,p)
@@ -1330,6 +1445,14 @@ canvas.onpointermove=e=>{
  if(pending?.id===e.pointerId){orbitMove(e);return}
  if(e.pointerId!==owner)return
  const p=point(e),dx=p.x-finger.x,dy=p.y-finger.y,d=Math.hypot(dx,dy)
+ if(pressedCup?.grinding){
+  finger=p
+  if(performance.now()>pressedCup.next-70&&Math.hypot(p.x-grip.x,p.y-grip.y)>24){
+   grind(pressedCup,p);grip={...p}
+  }
+  return
+ }
+ if(!pressedCup)rubDistance+=d
  drag.x=clamp(drag.x+dx,-38,38);drag.y=clamp(drag.y+dy,-38,38)
  finger=p;dist+=d
  if(opened&&!pressedCup){stir=clamp(stir+d/1150);knead(d/2150)}
@@ -1339,7 +1462,6 @@ canvas.onpointermove=e=>{
   }else{
    if(fatigue>.25&&goal<.81)fracture(p.x,p.y)
    squeeze(mix(.06,.021,hardness))
-   if(fatigue>.3&&performance.now()-Math.max(lastPop,start)>210){plop(sauceViscosity);lastPop=performance.now()}
   }
   dist=0
  }
