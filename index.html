@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#edeae3">
-<title>脆皮咸蛋黄 · 脆皮捏捏</title>
+<meta name="theme-color" content="#e0eee9">
+<title>脆皮捏捏乐</title>
 <style>
 *{box-sizing:border-box;letter-spacing:0;-webkit-tap-highlight-color:transparent}
 body{margin:0;overflow:hidden;font-family:"Microsoft YaHei","PingFang SC",sans-serif;color:#52483e;background:#e9e6de;user-select:none;-webkit-user-select:none}
@@ -63,23 +63,104 @@ h1{top:9%}
 @media(max-height:369px){
  #toy{top:38%;width:52dvh}small{display:none}#hardness .range,#hardness input{height:25px}
 }
+[hidden]{display:none!important}
+main{background:#e0eee9;color:#234e45}
+#grain{opacity:.105}
+#home,#picker{position:absolute;inset:0;text-align:center}
+#home-title,#picker-title{font-family:"Microsoft YaHei","PingFang SC",sans-serif;color:#1e5347;font-weight:900;top:13%;font-size:68px;line-height:1.15}
+#home-title em{color:#e16a27;font-style:normal}
+#home-title:before,#home-title:after{content:'';display:inline-block;width:26px;height:34px;vertical-align:top;background:#eb823a;clip-path:polygon(0 9%,20% 0,100% 53%,84% 62%,0 9%,0 73%,67% 81%,69% 97%,0 100%);margin:0 14px}
+#home-title:after{transform:scaleX(-1)}
+#picker-title{font-size:38px}
+#hero,#pick-image{position:absolute;top:51%;left:50%;transform:translate(-50%,-50%);width:min(100vw,83dvh,820px);aspect-ratio:900/652;pointer-events:none}
+#hero{transform:translate(-50%,-50%) rotate(-7deg)}
+.action{display:flex;width:fit-content;height:56px;padding:0 31px;gap:23px;margin:auto;position:absolute;inset:auto 0 12%;background:#205647;color:white;box-shadow:0 5px 0 #103d32,0 11px 19px #26614f25;border:0;border-radius:36px;font-size:18px;font-weight:600;align-items:center;justify-content:center}
+.action:hover{background:#296956}
+.action:active{box-shadow:0 2px 0 #103d32;transform:translateY(3px)}
+#pick-salted{width:100%;height:100%;position:absolute;inset:0;background:none;border:0;border-radius:0;padding:0;display:block;color:#205647}
+#pick-salted:hover .action{background:#296956}
+#pick-salted:hover #pick-image{transform:translate(-50%,-51%)}
+#pick-salted:focus-visible{outline:0}
+#pick-salted:focus-visible .action{outline:3px solid #db752b;outline-offset:7px}
+#back{position:absolute;left:max(4%,20px);top:max(30px,env(safe-area-inset-top));z-index:3}
+button{color:#205647}
+#game h1{color:#214c42;font:700 32px "Microsoft YaHei","PingFang SC",sans-serif}
+#game h1 span{gap:0}
+#game small{font-size:17px;color:#527267;margin-top:6px}
+#hardness,#hardness .title,#hardness .range label,.counter,#count{color:#285448}
+#hardness .range output{color:#9f4718}
+#hardness input{background:linear-gradient(to right,#388372 var(--level,50%),#b7cfc6 var(--level,50%)) center/100% 4px no-repeat}
+#hardness input::-webkit-slider-thumb{border-color:#70a393;background:#fff}
+#gesture{display:flex;align-items:center;justify-content:center;gap:7px;margin-bottom:14px;color:#365e53;height:20px;font-size:13px}
+#gesture svg{width:18px}
+#toy{top:45%;width:min(100vw,76dvh,920px)}
+@media(max-width:650px){
+ #home-title{top:18%;font-size:44px}
+ #home-title:before,#home-title:after{margin:0 8px;width:18px;height:24px}
+ #picker-title{top:18%;font-size:29px}
+ #game h1{font-size:25px}
+ #back{top:max(19px,env(safe-area-inset-top))}
+ .action{bottom:16%;font-size:17px;height:52px}
+ #hero,#pick-image{width:min(105vw,78dvh)}
+}
+@media(max-height:740px){
+ #gesture{margin-bottom:6px}
+ #toy{width:min(100vw,66dvh);top:44%}
+ #back{top:14px;left:15px}
+ #game h1{font-size:23px}
+ #home-title{top:12%;font-size:40px}
+ #picker-title{top:13%;font-size:28px}
+ .action{bottom:10%;height:46px}
+}
+@media(max-height:600px){
+ #toy{width:min(100vw,56dvh);top:41%}
+ #game h1{top:4%;font-size:19px}
+ #game small{display:none}
+ #hero,#pick-image{width:72dvh;top:49%}
+ #home-title,#picker-title{top:7%;font-size:29px}
+ .action{height:39px;bottom:8%;font-size:15px}
+}
+@media(max-height:545px) and (min-width:540px){
+ #toy{width:84dvh;left:27%;top:56%}
+ #hardness{width:40%;left:75%;bottom:49%;transform:translate(-50%,50%)}
+ #game h1{left:0;right:46%;top:9%}
+}
+@media(max-width:539px) and (max-height:470px){
+ #game h1{font-size:17px}
+ #toy{width:47dvh;top:33%}
+ #gesture{margin-bottom:0;font-size:11px}
+}
 </style>
 </head>
 <body>
+<!-- Screens share a single audio context and the current toy. -->
 <main>
 <canvas id="grain" aria-hidden="true"></canvas>
-<h1 aria-label="脆皮咸蛋黄"><span><i>脆</i><i>皮</i><i>咸</i><i>蛋</i><i>黄</i></span><small>Salted Duck Egg</small></h1>
+<button hidden id="back" title="返回首页" aria-label="返回首页"><svg aria-hidden="true" class="ArrowLeft" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" fill="none"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></button>
 <aside>
 <button id="sound" aria-label="声音" aria-pressed="true" title="关闭声音"><svg aria-hidden="true" class="Volume2" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" fill="none"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></svg><svg aria-hidden="true" class="VolumeX" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" fill="none"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></svg></button>
-<button id="reset" aria-label="换一颗，计数清零" title="换一颗，计数清零"><svg aria-hidden="true" class="RotateCcw" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" fill="none"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button>
+<button hidden id="reset" aria-label="换一颗，计数清零" title="换一颗，计数清零"><svg aria-hidden="true" class="RotateCcw" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" fill="none"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button>
 </aside>
-<canvas id="toy" role="button" aria-label="脆皮咸蛋黄，按住或拖动挤压" tabindex="0"></canvas>
+<section id="home">
+ <h1 id="home-title">脆皮捏捏<em>乐</em></h1>
+ <canvas width="900" height="652" id="hero" aria-hidden="true"></canvas>
+ <button id="start-toy" class="action">开始挑选 <svg aria-hidden="true" class="ArrowRight" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" fill="none"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+</section>
+<section id="picker" hidden>
+ <h1 id="picker-title">今天捏什么？</h1>
+ <button id="pick-salted"><canvas id="pick-image" width="900" height="652" aria-hidden="true"></canvas><span class="action">脆皮咸蛋黄 <svg aria-hidden="true" class="ArrowRight" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" fill="none"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></button>
+</section>
+<section id="game" hidden>
+<h1 aria-label="脆皮咸蛋黄"><span>脆皮咸蛋黄</span><small>Salted Duck Egg</small></h1>
+<canvas id="toy" role="button" aria-label="脆皮咸蛋黄，滑动或用方向键旋转，轻点或长按挤压，爆浆后拖动揉匀" tabindex="0"></canvas>
 <div id="hardness">
+ <div id="gesture" title="滑动旋转，轻点或长按挤压"><svg aria-hidden="true" class="Rotate3d" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" fill="none"><path d="M16.466 7.5C15.643 4.237 13.952 2 12 2 9.239 2 7 6.477 7 12s2.239 10 5 10c.342 0 .677-.069 1-.2"/><path d="m15.194 13.707 3.814 1.86-1.86 3.814"/><path d="M19 15.57c-1.804.885-4.274 1.43-7 1.43-5.523 0-10-2.239-10-5s4.477-5 10-5c4.838 0 8.873 1.718 9.8 4"/></svg><span id="tip">360°</span></div>
  <div class="title"><span>捏捏手感</span><span class="counter" aria-live="polite">已捏 <b id="count">0</b> 次</span></div>
  <div class="range"><label for="stiffness">外壳硬度</label><input type="range" id="stiffness" min="0" max="100" value="75" aria-label="外壳硬度"><output id="stiffness-value" for="stiffness">75</output></div>
  <div class="range"><label for="cream-firmness">白泥紧实度</label><input type="range" id="cream-firmness" min="0" max="100" value="68" aria-label="白泥紧实度"><output id="cream-value" for="cream-firmness">68</output></div>
- <div class="range"><label for="sauce-viscosity">白浆浓稠度</label><input type="range" id="sauce-viscosity" min="0" max="100" value="62" aria-label="白浆浓稠度"><output id="sauce-value" for="sauce-viscosity">62</output></div>
+ <div class="range"><label for="sauce-viscosity">黄浆浓稠度</label><input type="range" id="sauce-viscosity" min="0" max="100" value="62" aria-label="黄浆浓稠度"><output id="sauce-value" for="sauce-viscosity">62</output></div>
 </div>
+</section>
 </main>
 <!-- ISC License
 
@@ -262,7 +343,8 @@ function plop(hard=.5){
 }
 
 ;
-const $=id=>document.getElementById(id),canvas=$('toy'),ctx=canvas.getContext('2d'),
+let ctx
+const $=id=>document.getElementById(id),canvas=$('toy'),
  clamp=(x,l=0,h=1)=>Math.min(h,Math.max(l,x)),mix=(a,b,t)=>a+(b-a)*t,
  smooth=x=>{x=clamp(x);return x*x*(3-2*x)}
 const W=900,H=652,eggWidth=339,eggHeight=238
@@ -372,13 +454,17 @@ function cast(x,y,w,h,a){
  ctx.fillStyle=g;ctx.fillRect(-1,-1,2,2);ctx.restore()
 }
 function shadow(){
- cast(451,519,408,82,.21*(1-collapse))
- cast(420,547,264,32,.36*(1-collapse))
+ const span=1-.27*sq(Math.sin(yaw))
+ cast(451,519,408*span,82,.21*(1-collapse))
+ cast(450-30*Math.cos(yaw),547,264*span,32,.36*(1-collapse))
  cast(450,500,437,112,.24*collapse)
 }
 function shell(){
  const c=cortex
- c.clearRect(0,0,W,H);c.drawImage(skin.canvas,0,0,W,H)
+ const turned=yaw!==0||pitch!==0
+ if(turned&&dirty)projectShell()
+ const surfaceImage=turned?portrait.canvas:skin.canvas
+ c.clearRect(0,0,W,H);c.drawImage(surfaceImage,0,0,W,H)
  c.lineJoin='round';c.lineCap='round'
  // Compress toward the table while retaining the original point of contact.
  const rebound=1-hardness*.68
@@ -391,7 +477,7 @@ function shell(){
   const amber=l.createRadialGradient(334,235,6,450,314,329)
   amber.addColorStop(0,'#fffefa');amber.addColorStop(.42,'#fffdf8');amber.addColorStop(.79,'#e6dacf');amber.addColorStop(1,'#ad977f')
   l.fillStyle=amber;l.fillRect(0,0,W,H)
-  l.globalCompositeOperation='destination-in';l.drawImage(skin.canvas,0,0,W,H);l.globalCompositeOperation='source-over'
+  l.globalCompositeOperation='destination-in';l.drawImage(surfaceImage,0,0,W,H);l.globalCompositeOperation='source-over'
   ctx.globalAlpha=1-smooth((collapse-.4)/.57)
   ctx.drawImage(l.canvas,0,0);ctx.restore()
  }
@@ -644,6 +730,10 @@ function dab(target,x,y,r,h,ratio=1){
 }
 let runoff=0,pull=0,tether=0,grabbing=false,grip={x:450,y:316}
 let opened=false,burstAt=-1,stir=0,creamFirmness=.68,sauceViscosity=.62
+let kneading=0,blend=0
+function knead(delta){
+ kneading=clamp(kneading+delta*mix(1.23,.87,sauceViscosity))
+}
 function startGrip(p){grip={...p};finger={...p};grabbing=true;tether=pull=0}
 function endGrip(){
  grabbing=false
@@ -694,15 +784,16 @@ function moveLiquid(dt){
   const {x,y}=b.position,dx=x-finger.x,dy=y-finger.y,d=Math.hypot(dx,dy)+.001
   const a=owner===null||pressedCup?0:Math.exp(-sq(d/148))
   const firmness=creamFirmness*(1-.35*stir)
-  b.frictionAir=b.yolk?.12:mix(.18,.42,firmness)
-  b.friction=b.yolk?.02:mix(.01,.15,firmness)
+  const free=b.yolk?1-blend:0
+  b.frictionAir=mix(mix(.18,.42,firmness),mix(.055,.255,sauceViscosity),free)
+  b.friction=mix(mix(.01,.15,firmness),.02,free)
   const floor=454-72*firmness+16*Math.cos(b.phase)+Math.sin(x*.019)*12
   const baseX=mix(source.x,450,collapse)
   const baseY=mix(source.y+19,floor,collapse)
-  const center=b.yolk?mix(.012,.0016,stir)*1.16:mix(.003,mix(.00045,.0043,firmness),collapse)
+  const center=mix(mix(.003,mix(.00045,.0043,firmness),collapse),mix(.012,.0016,stir)*1.16,free)
   let vx=b.velocity.x+(baseX-x)*center*factor
   let vy=b.velocity.y+(baseY-y)*mix(.014,mix(.026,.007,firmness),collapse)*factor
-  const coupling=b.yolk?.54:mix(.55,.21,firmness)
+  const coupling=mix(mix(.55,.21,firmness),mix(.72,.32,sauceViscosity),free)
   if((grabbing||tether>.02)&&pull>.025&&caught.includes(b)){
    const spring=mix(.15,.26,creamFirmness)*Math.min(1,2.8*pull)
    const damp=1-Math.exp(-dt*31)
@@ -780,8 +871,8 @@ function fillVolume(target,white){
  for(const b of drops){
   if(!white&&!b.yolk)continue
   const {x,y}=b.position
-  const r=white?b.circleRadius*4.65:b.circleRadius*(3.95+.22*stir)
-  dab(target,x,y,r,white?(b.yolk?.22:.7):.73,white?1:.91)
+  const r=white?b.circleRadius*4.65:b.circleRadius*(3.95+.22*stir)*mix(1.2,.93,sauceViscosity)
+  dab(target,x,y,r,white?(b.yolk?mix(.22,.7,blend):.7):.73,white?1:.91)
   if(white&&!b.yolk){
    dab(target,x+Math.sin(b.phase)*14,y+Math.cos(b.phase)*12,21,1.02,.66)
   }
@@ -808,7 +899,7 @@ texture()
 function coat(){
  milk.fill(0)
  const cx=mix(source.x,450,collapse),cy=mix(source.y,397,collapse)
- const amount=smooth((damage-.06)/.25)
+ const amount=smooth((damage-.06)/.25)*(1-blend)
  const thick=sauceViscosity
  for(let k=0;k<4;k++){
   const dx=[-123,-53,38,112][k]*amount
@@ -866,10 +957,10 @@ function drawLiquid(){
   const f=folds[j],g=ripple[j]
   const clay=creamField[a]*Math.max(.22,1+rough*(.56*f+.23*g))
   const yolk=field[a],sauce=milk[a]
-  const h=clay+sauce*.63+yolk*.94
+  const h=clay+sauce*.63+yolk*mix(.94,.38,blend)
   if(h<.14)continue
   const vein=yolk*(1.65-.58*g)-.24*clay-.14*sauce+.48*stir*f
-  const tint=opened?smooth((vein-.04)/.36)*smooth(yolk*10):0
+  const tint=opened?smooth((vein-.04)/.36)*smooth(yolk*10)*(1-blend):0
   pigment[a]=tint
   cover[a]=smooth((h-.14)*6.5)
   const dent=press*clamp(1-(sq(2*x-finger.x)+sq(2*y-finger.y))/10400)
@@ -883,16 +974,16 @@ function drawLiquid(){
   const under=clamp((Math.floor(a/nx)*res-411)/151)
   const volume=clamp((h-.48)*.9)
   const light=clamp(.37-.36*u-.57*v+.31*nz+.13*volume-.31*under*under)
-  const wet=clamp(t+milk[a]/(.32+creamField[a]+milk[a]))
+  const wet=mix(clamp(t+milk[a]/(.32+creamField[a]+milk[a])),.64,blend)
   const glare=clamp(.15+.85*wet)*clamp(Math.exp(-92*sq(u+.35)-342*sq(v+.38))+
     .78*Math.exp(-390*sq(u-.43)-66*sq(v+.27))+.22*Math.exp(-18*sq(u+.3)-26*sq(v+.4)))
   const deep=clamp(.52*h)
-  const mixAmount=stir*(.8+.2*folds[a])
+  const mixAmount=blend*(.8+.2*folds[a])
   const white=139+118*light+12*deep
-  const gold=clamp(t+.39*mixAmount*(1-t))
+  const gold=clamp(t+blend*(.64+.3*(1-blend)*folds[a]))
   const red=mix(white+3,176+83*light+19*deep,gold)
-  const green=mix(white+2,42+135*light-36*deep+25*mixAmount,gold)
-  const blue=mix(white-1,4+12*light+35*mixAmount,gold)
+  const green=mix(white+2,42+135*light-36*deep+mixAmount*30+blend*27,gold)
+  const blue=mix(white-1,4+12*light+blend*34,gold)
   const spec=clamp(glare*1.35)
   pixels[k]=mix(red,255,spec)
   pixels[k+1]=mix(green,254,spec)
@@ -952,6 +1043,122 @@ function fragments(dt){
 }
 
 ;
+// Revolve the same asymmetric profile as the broken cups. Project the visible
+// triangles on the CPU so the offline page works even without WebGL.
+const portrait=surface(720,522),photo=portrait.createImageData(720,522)
+const shellMesh=[],meridians=112,rows=68
+for(let j=0;j<=rows;j++)for(let i=0;i<meridians;i++){
+ const theta=Math.PI*j/rows,phi=2*Math.PI*i/meridians
+ const u=Math.cos(theta),r=Math.sin(theta),v=r*Math.cos(phi),w=r*Math.sin(phi)
+ const taper=1-.115*u-.015*u*u
+ const pos=new THREE.Vector3(eggWidth*u,eggHeight*v*taper-5*u,eggHeight*w*taper)
+ const n=new THREE.Vector3(.702*u+(.115+.03*u)*r*r/taper,v/taper,w/taper).normalize()
+ const blush=Math.exp(-7.9*sq(u+.04)-6*sq(v-.025))*smooth(w*2)
+ const mottling=3*Math.sin(17*u+9*v+5*w)*Math.sin(13*w-7*v)
+ shellMesh.push({pos,n,p:pos.clone(),normal:n.clone(),blush,mottling,u})
+}
+const spin=new THREE.Matrix4(),pose=new THREE.Euler()
+let yaw=0,pitch=0,pending=null,dirty=true
+function projectShell(){
+ dirty=false
+ spin.makeRotationFromEuler(pose.set(pitch,yaw,0,'YXZ'))
+ const data=photo.data
+ data.fill(0)
+ for(const a of shellMesh){
+  const p=a.p.copy(a.pos).applyMatrix4(spin),n=a.normal.copy(a.n).transformDirection(spin)
+  const light=-n.x*.37-n.y*.79+n.z*.47,cool=smooth(.5-.66*light)
+  const soft=Math.exp(-12*sq(p.x/339+.43)-16*sq(p.y/238+.41))
+  const edge=Math.exp(-28*sq(n.x-.77)-10*sq(n.y+.4))
+  const l=138+99*smooth(.49+.55*light)+12*sq(1-n.z)+soft*14+edge*49+a.mottling+9*a.u
+  a.red=l+6+cool*4+9*a.blush
+  a.green=l-4-cool*7-32*a.blush
+  a.blue=l-18+cool*3-33*a.blush+soft*4
+  a.x=(450+p.x)*.8;a.y=(316+p.y)*.8
+ }
+ function triangle(a,b,c){
+  const bx=b.x-a.x,by=b.y-a.y,cx=c.x-a.x,cy=c.y-a.y,det=bx*cy-by*cx
+  if(det<.0001)return
+  const l=Math.ceil(Math.min(a.x,b.x,c.x)),r=Math.max(a.x,b.x,c.x)
+  const top=Math.ceil(Math.min(a.y,b.y,c.y)),bottom=Math.max(a.y,b.y,c.y)
+  for(let y=top;y<=bottom;y++)for(let x=l;x<=r;x++){
+   const u=((x-a.x)*cy-(y-a.y)*cx)/det,v=((y-a.y)*bx-(x-a.x)*by)/det
+   if(u<-.00001||v<-.00001||u+v>1.00001)continue
+   const k=(x+720*y)*4
+   const grain=(Math.imul(k,1597334677)>>>24)/41-3
+   data[k]=a.red+u*(b.red-a.red)+v*(c.red-a.red)+grain
+   data[k+1]=a.green+u*(b.green-a.green)+v*(c.green-a.green)+grain
+   data[k+2]=a.blue+u*(b.blue-a.blue)+v*(c.blue-a.blue)+grain
+   data[k+3]=255
+  }
+ }
+ for(let j=0;j<rows;j++)for(let i=0;i<meridians;i++){
+  const a=j*meridians+i,b=j*meridians+(i+1)%meridians
+  triangle(shellMesh[a],shellMesh[a+meridians],shellMesh[b])
+  triangle(shellMesh[b],shellMesh[a+meridians],shellMesh[b+meridians])
+ }
+ portrait.putImageData(photo,0,0)
+ // Sparse mineral flecks provide landmarks on the far side.
+ for(let i=79;i<shellMesh.length;i+=31){
+  const a=shellMesh[i],depth=a.normal.z
+  if(depth<=0)continue
+  portrait.fillStyle='rgba(115,62,28,'+(.24*depth)+')'
+  portrait.beginPath();portrait.arc(a.x,a.y,.45+.9*sq(Math.sin(76*i)),0,Math.PI*2);portrait.fill()
+ }
+}
+function rotate(dx,dy){
+ yaw=(yaw+dx)%(2*Math.PI);pitch=(pitch+dy)%(2*Math.PI)
+ dirty=true;wake(.12)
+}
+function clearOrbit(){
+ if(pending)clearTimeout(pending.timer)
+ pending=null
+}
+function pressPending(){
+ if(!pending||pending.dragging)return
+ const {id,p}=pending
+ clearOrbit();begin(id,p)
+}
+function orbitStart(e,p){
+ pending={id:e.pointerId,p,x:e.clientX,y:e.clientY,dragging:false,timer:setTimeout(pressPending,210)}
+}
+function orbitMove(e){
+ const dx=e.clientX-pending.x,dy=e.clientY-pending.y
+ if(!pending.dragging&&Math.hypot(dx,dy)<7)return
+ clearTimeout(pending.timer)
+ pending.dragging=true
+ const scale=2*Math.PI/(canvas.clientWidth*.68)
+ rotate(dx*scale,-dy*scale)
+ pending.x=e.clientX;pending.y=e.clientY
+}
+function paintCovers(){
+ const oldSeed=seed
+ const icon=$('pick-image').getContext('2d'),hero=$('hero').getContext('2d')
+ ctx=icon;shadow();shell()
+ ctx=hero
+ damage=.415;collapse=smooth((damage-.37)/.55)
+ fracture(425,300);fracture(509,317)
+ opened=true;burstAt=-.57;runoff=.47
+ shadow();shell();shellRemains(false);drawLiquid();shellRemains(true)
+ damage=collapse=runoff=0;opened=false;burstAt=-1;divideShell();seed=oldSeed
+ ctx=canvas.getContext('2d')
+}
+function screen(id){
+ release()
+ for(const name of ['home','picker','game'])$(name).hidden=name!==id
+ $('back').hidden=id==='home';$('reset').hidden=id!=='game'
+ const back=id==='game'?'返回挑选':'返回首页'
+ $('back').title=back;$('back').setAttribute('aria-label',back)
+ document.title=id==='game'?'脆皮咸蛋黄 · 脆皮捏捏乐':'脆皮捏捏乐'
+ if(id==='game'){fit();wake(.35)}
+}
+$('start-toy').onclick=()=>screen('picker')
+$('pick-salted').onclick=()=>screen('game')
+$('back').onclick=()=>screen($('game').hidden?'home':'picker')
+window.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!$('back').hidden)$('back').click()
+})
+
+;
 let owner=null,damage=0,goal=0,press=0,offset=0,collapse=0,count=0,clock=0,start=0,dist=0,wet=false,hardness=.75
 let finger={x:450,y:316},source={...finger},drag={x:0,y:0},last=0,rafId=0,until=0,lastPop=0
 let fatigue=0,pressedCup=null,lastCrack=-1
@@ -986,7 +1193,20 @@ function frame(time){
  }
  damage=mix(damage,goal,1-Math.exp(-12*dt))
  if(goal-damage<.001)damage=goal
- stir=Math.max(stir,.78*smooth((damage-.4)/.6))
+ if(held&&opened&&time-start>320)knead(dt*.095)
+ blend=mix(blend,smooth(kneading),1-Math.exp(-9*dt))
+ if(kneading===1&&blend>.998)blend=1
+ if(goal>=.034&&(yaw||pitch)){
+  const decay=Math.exp(-dt*16)
+  const settle=a=>Math.abs(a)<.016?0:Math.atan2(Math.sin(a),Math.cos(a))*decay
+  yaw=settle(yaw);pitch=settle(pitch);dirty=true
+ }
+ const status=goal<.034?'360°':!opened?'开裂中':blend===1?'已揉匀':blend>=.01?'融合 '+Math.floor(blend*100)+'%':'爆浆'
+ if($('tip').textContent!==status){
+  $('tip').textContent=status
+  $('gesture').querySelector('svg').style.display=goal<.034?'':'none'
+  $('gesture').title=goal<.034?'滑动旋转，轻点或长按挤压':opened?'按住揉匀，拖动拉丝':'轻点或长按挤压'
+ }
  press=mix(press,held?1:0,1-Math.exp(-(held?14:9)*dt))
  collapse=smooth((damage-.37)/.55)
  offset=(finger.x-450)*press*.066
@@ -1009,7 +1229,7 @@ function begin(id,p){
  unlock();owner=id;finger=p;startGrip(p)
  pressedCup=targetCup(p)
  if(opened&&!pressedCup)catchFilling(p);else caught=[]
- if(opened&&!pressedCup)stir=clamp(stir+.065)
+ if(opened&&!pressedCup){stir=clamp(stir+.065);knead(.055)}
  start=performance.now();wet=false;dist=0
  $('count').textContent=++count
  if(fatigue<.25&&!pressedCup)source={x:clamp(p.x,165,735),y:clamp(p.y,146,474)}
@@ -1029,21 +1249,28 @@ function begin(id,p){
  wake()
 }
 function release(){
+ clearOrbit()
  if(owner===null)return
  endGrip();owner=null;pressedCup=null;wake()
 }
 canvas.onpointerdown=e=>{
- if(e.button!==0||owner!==null)return
+ if(e.button!==0||owner!==null||pending)return
  const p=point(e)
- if(relief(p.x,p.y)<-.12 && !(damage>.28&&p.y>185))return
- e.preventDefault();canvas.setPointerCapture(e.pointerId);begin(e.pointerId,p)
+ if(goal<.034&&(yaw||pitch)){
+  if(dirty)projectShell()
+  if(!photo.data[(Math.floor(p.x*.8)+720*Math.floor(p.y*.8))*4+3])return
+ }else if(relief(p.x,p.y)<-.12 && !(damage>.28&&p.y>185))return
+ e.preventDefault();canvas.setPointerCapture(e.pointerId)
+ if(goal<.034)orbitStart(e,p)
+ else begin(e.pointerId,p)
 }
 canvas.onpointermove=e=>{
+ if(pending?.id===e.pointerId){orbitMove(e);return}
  if(e.pointerId!==owner)return
  const p=point(e),dx=p.x-finger.x,dy=p.y-finger.y,d=Math.hypot(dx,dy)
  drag.x=clamp(drag.x+dx,-38,38);drag.y=clamp(drag.y+dy,-38,38)
  finger=p;dist+=d
- if(opened&&!pressedCup)stir=clamp(stir+d/1150)
+ if(opened&&!pressedCup){stir=clamp(stir+d/1150);knead(d/2150)}
  if(dist>80){
   if(pressedCup){
    if(performance.now()>pressedCup.next-100&&targetCup(p)===pressedCup)crush(pressedCup,p)
@@ -1055,9 +1282,20 @@ canvas.onpointermove=e=>{
   dist=0
  }
 }
-for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,e=>{if(owner===e.pointerId)release()})
+for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,e=>{
+ if(pending?.id===e.pointerId){
+  if(event==='pointerup')pressPending()
+  clearOrbit()
+ }
+ if(owner===e.pointerId)release()
+})
 canvas.oncontextmenu=e=>e.preventDefault()
 canvas.onkeydown=e=>{
+ if(pending||typeof owner==='number')return
+ if(goal<.034&&e.key.startsWith('Arrow')){
+  e.preventDefault()
+  rotate(({ArrowLeft:-1,ArrowRight:1}[e.key]||0)*Math.PI/12,({ArrowUp:1,ArrowDown:-1}[e.key]||0)*Math.PI/12)
+ }
  if(e.key===' '||e.key==='Enter'){
   e.preventDefault()
   if(!e.repeat)begin(e.key,{x:450,y:320})
@@ -1069,6 +1307,7 @@ window.addEventListener('blur',release)
 document.addEventListener('visibilitychange',()=>{if(document.hidden)release()})
 $('reset').onclick=()=>{
  release();pressedCup=null;fatigue=goal=damage=count=press=offset=collapse=0
+ yaw=pitch=blend=kneading=0;dirty=true
  drops.length=bits.length=0;drag={x:0,y:0}
  opened=false;burstAt=-1;runoff=0;pull=0;tether=0;stir=0;wet=false;dist=0;grabbing=false;caught=[]
  Composite.clear(engine.world,false);Engine.clear(engine)
@@ -1100,7 +1339,7 @@ control('stiffness','stiffness-value','偏软','偏硬',n=>hardness=n)
 control('cream-firmness','cream-value','松软','紧实',n=>creamFirmness=n)
 control('sauce-viscosity','sauce-value','稀薄','浓稠',n=>sauceViscosity=n)
 window.addEventListener('resize',()=>{fit();wake(.2)})
-bake();divideShell();fit();wake(.15)
+bake();divideShell();paintCovers();fit()
 
 ;
 })()</script>
