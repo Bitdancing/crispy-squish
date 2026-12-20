@@ -130,6 +130,54 @@ button{color:#205647}
  #toy{width:47dvh;top:33%}
  #gesture{margin-bottom:0;font-size:11px}
 }
+/* Warm studio skin */
+body{background:#f2eadf;color:#503b2d}
+main{background:linear-gradient(140deg,#f8f2e9,#efe1cf 58%,#ead6bd);color:#503b2d}
+#grain{opacity:.06}
+#home,#picker{background:radial-gradient(circle at 50% 23%,#fffaf2,#f0e3d2 72%)}
+#game{position:absolute;inset:0;display:block}
+#home-title,#picker-title{color:#533a2c}
+#home-title{display:flex;justify-content:center;gap:2px;top:15%;font-size:clamp(43px,8vw,76px);font-weight:900}
+#home-title em{font-style:normal}
+#home-title .squish-letter{display:inline-block;padding:2px 7px;border-radius:14px;background:#e8794d;color:#fff8ed;box-shadow:0 7px 0 #b94c2f,0 13px 22px #9b4c3022;transform:rotate(-4deg);transition:transform .12s,box-shadow .12s}
+#home-title .squish-letter:nth-child(2){background:#edab57;box-shadow:0 7px 0 #bf7833,0 13px 22px #9b4c3022;transform:rotate(3deg)}
+#home-title .squish-letter:nth-child(3){background:#f4c76b;color:#6b482d;box-shadow:0 7px 0 #ca9742,0 13px 22px #9b4c3022;transform:rotate(-2deg)}
+#home-title .squish-letter:nth-child(4){background:#a990c8;box-shadow:0 7px 0 #70588d,0 13px 22px #9b4c3022;transform:rotate(3deg)}
+#home-title .squish-letter:nth-child(5){background:#e8794d;box-shadow:0 7px 0 #b94c2f,0 13px 22px #9b4c3022;transform:rotate(-3deg)}
+#home-title .squish-letter:active{transform:translateY(5px) scale(.96) rotate(0);box-shadow:0 2px 0 #9b4c302f,0 5px 12px #9b4c3018}
+#home-title em{color:#e8794d}
+#home-title:before,#home-title:after{display:none}
+#home:before,#home:after{content:'';position:absolute;border-radius:50%;pointer-events:none}
+#home:before{width:12px;height:12px;top:30%;left:20%;background:#d990c5;box-shadow:64vw 10vh #f1b35f,12vw 30vh #86b7c2;animation:float-dot 4.8s ease-in-out infinite}
+#home:after{width:8px;height:8px;top:37%;right:19%;background:#e8794d;box-shadow:-60vw 24vh #edab57;animation:float-dot 5.7s ease-in-out infinite reverse}
+#home .screen-note{position:absolute;top:30%;left:0;right:0;margin:0;color:#977657;font-size:14px}
+#home .action{bottom:18%;background:#b85d30;box-shadow:0 5px 0 #844022,0 11px 22px #7c492b22}
+#home .action:hover{background:#ce7040}
+#home:after{width:150px;height:150px;top:43%;right:auto;left:50%;transform:translateX(-50%);background:#f1b35f;box-shadow:0 12px 0 #ce8b42,0 18px 28px #9b4c3022;animation:soft-bounce 2.8s ease-in-out infinite}
+#home:before{width:58px;height:58px;top:47%;left:calc(50% - 78px);background:#df7c91;box-shadow:128px 0 #8aa7d1,64px 86px #f1d06d;animation:soft-bounce 3.2s ease-in-out infinite reverse}
+#picker{padding-top:9vh}
+#picker-title{top:10%;color:#533a2c}
+#pick-salted{inset:auto;top:27%;left:50%;transform:translateX(-50%);width:min(62vw,280px);height:220px;padding:12px;border:1px solid #e1c6a8;border-radius:24px;background:#fffaf1;box-shadow:0 16px 35px #8b5c3518;color:#533a2c}
+#pick-salted:hover{background:#fffdf8;box-shadow:0 20px 45px #8b5c3528;transform:translateX(-50%) translateY(-3px)}
+#pick-salted #pick-image{position:relative;inset:auto;display:block;margin:0 auto;width:145px;height:105px;transform:none}
+#pick-salted .option-label{display:block;margin-top:8px;font-size:20px;font-weight:600}
+#pick-salted .option-sub{display:block;margin-top:6px;color:#977657;font-size:13px}
+#pick-salted .option-arrow{display:inline-flex;align-items:center;gap:6px;margin-top:14px;color:#b85d30;font-size:13px}
+#pick-salted .option-arrow svg{width:15px}
+#pick-salted .action{display:none}
+#back{color:#76513b;background:#fffaf080}
+#game h1{color:#533a2c}
+#game small{color:#977657}
+#hardness,#hardness .title,#hardness .range label,.counter,#count{color:#624b3a}
+#hardness .range output{color:#b85d30}
+#hardness input{background:linear-gradient(to right,#c4753c var(--level,50%),#d9c3a9 var(--level,50%)) center/100% 4px no-repeat}
+#hardness input::-webkit-slider-thumb{border-color:#c98c5b;background:#fffaf0}
+#gesture{color:#916e51}
+#game #hardness{background:#fffaf180;border:1px solid #ead7c0;border-radius:18px;padding:8px 12px;box-shadow:0 8px 24px #7c492b0c}
+@keyframes float-dot{0%,100%{transform:translateY(0) rotate(0);opacity:.6}50%{transform:translateY(-13px) rotate(18deg);opacity:1}}
+@keyframes soft-bounce{0%,100%{transform:translateX(-50%) scale(.94,.98)}50%{transform:translateX(-50%) scale(1.04,.94)}}
+@media(max-width:650px){#picker{padding-top:7vh}#pick-salted{top:25%;width:260px;height:220px}#pick-salted #pick-image{width:145px;height:105px}}
+@media(max-height:600px){#picker-title{top:5%}#pick-salted{top:20%;height:185px;padding:8px}#pick-salted #pick-image{width:120px;height:82px}.option-label{font-size:17px!important}}
 </style>
 </head>
 <body>
@@ -142,13 +190,13 @@ button{color:#205647}
 <button hidden id="reset" aria-label="换一颗，计数清零" title="换一颗，计数清零"><svg aria-hidden="true" class="RotateCcw" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" fill="none"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button>
 </aside>
 <section id="home">
- <h1 id="home-title">脆皮捏捏<em>乐</em></h1>
- <canvas width="900" height="652" id="hero" aria-hidden="true"></canvas>
+ <h1 id="home-title" aria-label="脆皮捏捏乐"><span class="squish-letter">脆</span><span class="squish-letter">皮</span><span class="squish-letter">捏</span><span class="squish-letter">捏</span><span class="squish-letter">乐</span></h1>
+ <p class="screen-note">把压力揉成一颗会流心的小东西</p>
  <button id="start-toy" class="action">开始挑选 <svg aria-hidden="true" class="ArrowRight" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" fill="none"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
 </section>
 <section id="picker" hidden>
  <h1 id="picker-title">今天捏什么？</h1>
- <button id="pick-salted"><canvas id="pick-image" width="900" height="652" aria-hidden="true"></canvas><span class="action">脆皮咸蛋黄 <svg aria-hidden="true" class="ArrowRight" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" fill="none"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></button>
+ <button id="pick-salted"><canvas id="pick-image" width="900" height="652" aria-hidden="true"></canvas><span class="option-label">脆皮咸蛋黄</span><span class="option-sub">酥脆外壳 · 白泥 · 黄浆</span><span class="option-arrow">进入捏捏 <svg aria-hidden="true" class="ArrowRight" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" fill="none"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></button>
 </section>
 <section id="game" hidden>
 <h1 aria-label="脆皮咸蛋黄"><span>脆皮咸蛋黄</span><small>Salted Duck Egg</small></h1>
@@ -454,23 +502,23 @@ function cast(x,y,w,h,a){
  ctx.fillStyle=g;ctx.fillRect(-1,-1,2,2);ctx.restore()
 }
 function shadow(){
- const span=1-.27*sq(Math.sin(yaw))
- cast(451,519,408*span,82,.21*(1-collapse))
- cast(450-30*Math.cos(yaw),547,264*span,32,.36*(1-collapse))
+ if(dirty)projectShell()
+ const {span,x,y}=footprint
+ cast(mix(450,x,.45),y-35,408*span,82,.21*(1-collapse))
+ cast(x,y-8,264*span,32,.36*(1-collapse))
  cast(450,500,437,112,.24*collapse)
 }
 function shell(){
  const c=cortex
- const turned=yaw!==0||pitch!==0
- if(turned&&dirty)projectShell()
- const surfaceImage=turned?portrait.canvas:skin.canvas
+ const surfaceImage=portrait.canvas
  c.clearRect(0,0,W,H);c.drawImage(surfaceImage,0,0,W,H)
  c.lineJoin='round';c.lineCap='round'
  // Compress toward the table while retaining the original point of contact.
  const rebound=1-hardness*.68
  const sy=1-press*.147*rebound-collapse*.72-damage*.077
  const sx=1+press*.077*rebound-.5*collapse
- ctx.save();ctx.translate(450+offset,551);ctx.scale(sx,sy);ctx.translate(-450,-551)
+ const anchor=footprint.y
+ ctx.save();ctx.translate(450+offset,anchor);ctx.scale(sx,sy);ctx.translate(-450,-anchor)
  if(damage>0){
   ctx.save()
   const l=layer;l.clearRect(0,0,W,H)
@@ -483,7 +531,7 @@ function shell(){
  }
  ctx.globalAlpha=1-smooth((collapse-.4)/.57)
  if(press>.002){
-  const px=(finger.x-450-offset)/sx+450,py=(finger.y-551)/sy+551
+  const px=(finger.x-450-offset)/sx+450,py=(finger.y-anchor)/sy+anchor
   c.globalCompositeOperation='source-atop'
   const tint=c.createRadialGradient(px,py-23,0,px,py,140)
   tint.addColorStop(0,'#52240091');tint.addColorStop(.56,'#88340034');tint.addColorStop(.84,'#fff9d454');tint.addColorStop(1,'#fff0')
@@ -1057,11 +1105,16 @@ for(let j=0;j<=rows;j++)for(let i=0;i<meridians;i++){
  const mottling=3*Math.sin(17*u+9*v+5*w)*Math.sin(13*w-7*v)
  shellMesh.push({pos,n,p:pos.clone(),normal:n.clone(),blush,mottling,u})
 }
-const spin=new THREE.Matrix4(),pose=new THREE.Euler()
-let yaw=0,pitch=0,pending=null,dirty=true
+const spin=new THREE.Matrix4(),pose=new THREE.Quaternion()
+const rest=new THREE.Quaternion(),step=new THREE.Quaternion(),axis=new THREE.Vector3()
+let pending=null,dirty=true
+const footprint={x:420,y:551,span:1}
 function projectShell(){
  dirty=false
- spin.makeRotationFromEuler(pose.set(pitch,yaw,0,'YXZ'))
+ spin.makeRotationFromQuaternion(pose)
+ // Leave room for the tip and its contact shadow even when standing upright.
+ const zoom=1-.154*sq(spin.elements[1])
+ let left=Infinity,right=-Infinity,bottom=-Infinity,contact=450
  const data=photo.data
  data.fill(0)
  for(const a of shellMesh){
@@ -1073,13 +1126,18 @@ function projectShell(){
   a.red=l+6+cool*4+9*a.blush
   a.green=l-4-cool*7-32*a.blush
   a.blue=l-18+cool*3-33*a.blush+soft*4
-  a.x=(450+p.x)*.8;a.y=(316+p.y)*.8
+  const x=450+p.x*zoom,y=316+p.y*zoom
+  left=Math.min(left,x);right=Math.max(right,x)
+  if(y>bottom){bottom=y;contact=x}
+  a.x=x*.8;a.y=y*.8
  }
+ footprint.x=contact;footprint.y=bottom
+ footprint.span=(right-left)/(2*eggWidth)
  function triangle(a,b,c){
   const bx=b.x-a.x,by=b.y-a.y,cx=c.x-a.x,cy=c.y-a.y,det=bx*cy-by*cx
   if(det<.0001)return
-  const l=Math.ceil(Math.min(a.x,b.x,c.x)),r=Math.max(a.x,b.x,c.x)
-  const top=Math.ceil(Math.min(a.y,b.y,c.y)),bottom=Math.max(a.y,b.y,c.y)
+  const l=Math.max(0,Math.ceil(Math.min(a.x,b.x,c.x))),r=Math.min(719,Math.max(a.x,b.x,c.x))
+  const top=Math.max(0,Math.ceil(Math.min(a.y,b.y,c.y))),bottom=Math.min(521,Math.max(a.y,b.y,c.y))
   for(let y=top;y<=bottom;y++)for(let x=l;x<=r;x++){
    const u=((x-a.x)*cy-(y-a.y)*cx)/det,v=((y-a.y)*bx-(x-a.x)*by)/det
    if(u<-.00001||v<-.00001||u+v>1.00001)continue
@@ -1105,9 +1163,22 @@ function projectShell(){
   portrait.beginPath();portrait.arc(a.x,a.y,.45+.9*sq(Math.sin(76*i)),0,Math.PI*2);portrait.fill()
  }
 }
-function rotate(dx,dy){
- yaw=(yaw+dx)%(2*Math.PI);pitch=(pitch+dy)%(2*Math.PI)
+function rotate(dx,dy,gripX=0,gripY=0){
+ const angle=Math.hypot(dx,dy)
+ if(!angle)return
+ // Compose around screen axes. A grip near either end adds a roll about
+ // the viewer, while a central vertical stroke also lifts the tip.
+ const roll=clamp(.68+gripX*2.4,-1.52,1.52)
+ axis.set(-dy,dx,dy*roll-dx*gripY).normalize()
+ pose.premultiply(step.setFromAxisAngle(axis,angle)).normalize()
+ if(pose.angleTo(rest)<1e-6)pose.identity()
  dirty=true;wake(.12)
+}
+function settleShell(dt){
+ if(pose.equals(rest))return
+ pose.slerp(rest,1-Math.exp(-dt*16))
+ if(pose.angleTo(rest)<.005)pose.identity()
+ dirty=true
 }
 function clearOrbit(){
  if(pending)clearTimeout(pending.timer)
@@ -1119,26 +1190,21 @@ function pressPending(){
  clearOrbit();begin(id,p)
 }
 function orbitStart(e,p){
- pending={id:e.pointerId,p,x:e.clientX,y:e.clientY,dragging:false,timer:setTimeout(pressPending,210)}
+ pending={id:e.pointerId,p,x:e.clientX,y:e.clientY,dragging:false,timer:setTimeout(pressPending,320)}
 }
 function orbitMove(e){
  const dx=e.clientX-pending.x,dy=e.clientY-pending.y
- if(!pending.dragging&&Math.hypot(dx,dy)<7)return
+ if(!pending.dragging&&Math.hypot(dx,dy)<5)return
  clearTimeout(pending.timer)
  pending.dragging=true
  const scale=2*Math.PI/(canvas.clientWidth*.68)
- rotate(dx*scale,-dy*scale)
+ rotate(dx*scale,dy*scale,(pending.p.x-450)/eggWidth,(pending.p.y-316)/eggHeight)
  pending.x=e.clientX;pending.y=e.clientY
 }
 function paintCovers(){
  const oldSeed=seed
- const icon=$('pick-image').getContext('2d'),hero=$('hero').getContext('2d')
+ const icon=$('pick-image').getContext('2d')
  ctx=icon;shadow();shell()
- ctx=hero
- damage=.415;collapse=smooth((damage-.37)/.55)
- fracture(425,300);fracture(509,317)
- opened=true;burstAt=-.57;runoff=.47
- shadow();shell();shellRemains(false);drawLiquid();shellRemains(true)
  damage=collapse=runoff=0;opened=false;burstAt=-1;divideShell();seed=oldSeed
  ctx=canvas.getContext('2d')
 }
@@ -1196,11 +1262,7 @@ function frame(time){
  if(held&&opened&&time-start>320)knead(dt*.095)
  blend=mix(blend,smooth(kneading),1-Math.exp(-9*dt))
  if(kneading===1&&blend>.998)blend=1
- if(goal>=.034&&(yaw||pitch)){
-  const decay=Math.exp(-dt*16)
-  const settle=a=>Math.abs(a)<.016?0:Math.atan2(Math.sin(a),Math.cos(a))*decay
-  yaw=settle(yaw);pitch=settle(pitch);dirty=true
- }
+ if(goal>=.034)settleShell(dt)
  const status=goal<.034?'360°':!opened?'开裂中':blend===1?'已揉匀':blend>=.01?'融合 '+Math.floor(blend*100)+'%':'爆浆'
  if($('tip').textContent!==status){
   $('tip').textContent=status
@@ -1256,7 +1318,7 @@ function release(){
 canvas.onpointerdown=e=>{
  if(e.button!==0||owner!==null||pending)return
  const p=point(e)
- if(goal<.034&&(yaw||pitch)){
+ if(goal<.034){
   if(dirty)projectShell()
   if(!photo.data[(Math.floor(p.x*.8)+720*Math.floor(p.y*.8))*4+3])return
  }else if(relief(p.x,p.y)<-.12 && !(damage>.28&&p.y>185))return
@@ -1294,7 +1356,7 @@ canvas.onkeydown=e=>{
  if(pending||typeof owner==='number')return
  if(goal<.034&&e.key.startsWith('Arrow')){
   e.preventDefault()
-  rotate(({ArrowLeft:-1,ArrowRight:1}[e.key]||0)*Math.PI/12,({ArrowUp:1,ArrowDown:-1}[e.key]||0)*Math.PI/12)
+  rotate(({ArrowLeft:-1,ArrowRight:1}[e.key]||0)*Math.PI/12,({ArrowUp:-1,ArrowDown:1}[e.key]||0)*Math.PI/12)
  }
  if(e.key===' '||e.key==='Enter'){
   e.preventDefault()
@@ -1307,7 +1369,7 @@ window.addEventListener('blur',release)
 document.addEventListener('visibilitychange',()=>{if(document.hidden)release()})
 $('reset').onclick=()=>{
  release();pressedCup=null;fatigue=goal=damage=count=press=offset=collapse=0
- yaw=pitch=blend=kneading=0;dirty=true
+ pose.identity();blend=kneading=0;dirty=true
  drops.length=bits.length=0;drag={x:0,y:0}
  opened=false;burstAt=-1;runoff=0;pull=0;tether=0;stir=0;wet=false;dist=0;grabbing=false;caught=[]
  Composite.clear(engine.world,false);Engine.clear(engine)
